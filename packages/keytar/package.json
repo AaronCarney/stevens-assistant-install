@@ -1,0 +1,10 @@
+{
+  "name": "keytar",
+  "version": "7.9.0",
+  "private": true,
+  "description": "Stands in for the archived keytar, so softeria keeps its cache key through @napi-rs/keyring",
+  "main": "index.js",
+  "dependencies": {
+    "@napi-rs/keyring": "2.1.3"
+  }
+}

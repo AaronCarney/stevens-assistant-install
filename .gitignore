@@ -1,0 +1,21 @@
+# Python and uv.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+# npm.
+node_modules/
+# Secrets never enter the repository; recordings are scanned for them (docs/design/test-harness.md in the Stevens project).
+*.env
+.env*
+# Logs may hold Graph answers from a real account.
+logs/
+# Baton runtime state.
+.baton/
+# Coverage data.
+.coverage
+# Each lane's worktree.
+.worktrees/

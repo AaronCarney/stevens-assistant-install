@@ -1,0 +1,33 @@
+{
+  "about": "The packages setup installs in Windows PowerShell 5.1, each pinned to the SHA-256 of its file as served from its url (the Stevens project's setup-and-updates.md, Pieces; choices CH-46). Setup installs the packages by version with Microsoft's own commands; scripts/audit.sh checks each url still serves its file. Each Gallery file also matched the Gallery's own published SHA-512 when recorded, 2026-12-22.",
+  "packages": [
+    {
+      "name": "NuGet",
+      "kind": "provider",
+      "version": "2.8.5.208",
+      "url": "https://cdn.oneget.org/providers/Microsoft.PackageManagement.NuGetProvider-2.8.5.208.dll",
+      "sha256": "de2ebfe08d13ab88efc596dcc2aa39982ebc61366a6a222789fadf8f902efc4a"
+    },
+    {
+      "name": "PackageManagement",
+      "kind": "module",
+      "version": "1.4.8.1",
+      "url": "https://www.powershellgallery.com/api/v2/package/PackageManagement/1.4.8.1",
+      "sha256": "7e1f8a75b6bc8a83d8abff79f6690fc1dfbd534fd3e5733d97e19bcb5954c13e"
+    },
+    {
+      "name": "PowerShellGet",
+      "kind": "module",
+      "version": "2.2.5",
+      "url": "https://www.powershellgallery.com/api/v2/package/PowerShellGet/2.2.5",
+      "sha256": "6b8cebf2a464eaeb31b0a6d627355c30d9d1899dba0ce3bdd0d4e7afca148673"
+    },
+    {
+      "name": "ExchangeOnlineManagement",
+      "kind": "module",
+      "version": "3.11.1",
+      "url": "https://www.powershellgallery.com/api/v2/package/ExchangeOnlineManagement/3.11.1",
+      "sha256": "0b412656b758d8ea57978af3ea6cd28db8443318c86cf52375545d4341e97591"
+    }
+  ]
+}

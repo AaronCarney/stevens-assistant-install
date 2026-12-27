@@ -1,0 +1,75 @@
+# The constraints that hold some actions to a stricter level than any setting gives. `deciding`
+# applies them in code (`_capped`); `settings` only reads this list, to name them in a setting's
+# sentences (dashboard R-227). Spec entries are those of the deciding spec, in the Stevens project,
+# docs/areas/settings/areas/deciding/spec/requirements.md.
+#
+# `action` is the action held, as words; `level` the level that holds; `rows` the rows of
+# first_defaults.toml it applies to. `warning`: the prompt also carries a warning.
+# `by_sender`: it holds only in a part scoped by sender address or domain, and ends where a part
+# done without asking that has no sender condition also covers the item (`deciding._qualifying`).
+# `row_words`: the constraint in a row's own words, by the row's name, where the general words would
+# say less than the row does; FR-72's prompt gives the same words (`gate.prompts._ROW_HELD_WORDS`).
+#
+# The rows follow `ROW_EFFECTS` in changes.py as `deciding._capped` holds them, and FR-72's prompt
+# builds its held lines from those effects (`gate.prompts.HELD`); a test holds this file equal to
+# both (tests/gate/test_setting_prompt_review3.py), so the sentences cannot say other than the code.
+
+[[constraints]]
+action = "a deletion for good"
+level = "asks"
+warning = true
+spec = "R-100"
+rows = ["deleting-a-message-for-good"]
+
+[[constraints]]
+action = "granting access"
+level = "asks"
+spec = "R-181"
+rows = ["sharing-his-calendar-or-changing-who-has-access-to-it"]
+
+[[constraints]]
+# Outside his organisation as R-182 has it (`deciding.is_outside`): a forward to a colleague is done.
+action = "forwarding outside your organisation"
+level = "asks"
+spec = "R-181"
+rows = [
+    "sending-a-message",
+    "setting-automatic-replies-or-forwarding",
+    "creating-or-changing-a-meeting-or-forwarding-an-event",
+]
+# Clearing the mailbox's forwarding reaches no address, so it asks (R-181 fails closed).
+row_words = { "setting-automatic-replies-or-forwarding" = "forwarding outside your organisation stays at ask first, and so does clearing your mailbox's forwarding." }
+
+[[constraints]]
+action = "a send, reply or forward to an address no part names"
+level = "asks"
+spec = "R-181"
+rows = [
+    "sending-a-message",
+    "creating-or-changing-a-meeting-or-forwarding-an-event",
+    "answering-an-invitation",
+    "deleting-an-event",
+    "setting-automatic-replies-or-forwarding",
+]
+# The one send of the row is automatic replies, to whoever writes to him (`gate.approvals`).
+row_words = { "setting-automatic-replies-or-forwarding" = "automatic replies stay at ask first: they go to whoever writes to you, whatever a part names." }
+
+# Every gated row.
+[[constraints]]
+action = "gated work whose sender is not verified"
+level = "asks"
+by_sender = true
+spec = "R-172"
+rows = [
+    "sending-a-message",
+    "moving-to-deleted-items-or-junk",
+    "deleting-a-message-for-good",
+    "deleting-a-folder-a-category-an-attachment-a-calendar-a-contact-or-a-contact-folder",
+    "creating-or-changing-a-meeting-or-forwarding-an-event",
+    "answering-an-invitation",
+    "sharing-his-calendar-or-changing-who-has-access-to-it",
+    "setting-automatic-replies-or-forwarding",
+    "changing-a-message",
+    "changing-how-his-mail-is-sorted-as-it-arrives",
+    "deleting-an-event",
+]

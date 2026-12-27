@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitReturns": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "types": [],
+    "skipLibCheck": true,
+    "newLine": "lf"
+  },
+  "files": ["page.ts", "listen.ts", "history.ts", "contacts.ts", "prepared.ts", "frame.ts", "lookups.ts", "reports.ts", "times.ts", "messages.ts", "promptview.ts", "settingsview.ts", "settingscontrols.ts", "signinsview.ts"]
+}

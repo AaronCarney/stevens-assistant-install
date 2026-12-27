@@ -1,0 +1,357 @@
+# The settings spec's appendix "First defaults" (Stevens project,
+# docs/areas/settings/spec/first-defaults.md), which this file must match: a table for each kind-of-work
+# row and a key for each named value. `level` is "done" (done without asking), "asks" or "not done".
+
+# "Reading his mail, calendar, contacts, To Do lists or mailbox settings ..."
+# "or as a setting's work needs": no field carries it.
+[rows.reading]
+gated = false
+level = "done"
+start = "request"
+action = "read"
+reach = "new only"
+alert = true
+
+# "Marking, flagging or categorising a message ..."
+# "categories also as a setting's work needs": no field carries it.
+[rows.marking-flagging-or-categorising-a-message]
+gated = false
+level = "done"
+start = "request"
+action = "mark"
+reach = "new only"
+alert = true
+
+# "Moving, copying or archiving a message, or making or changing a folder ..."
+# No destination: the cell names none that is fixed.
+[rows.moving-a-message-or-folder]
+gated = false
+level = "done"
+start = "request"
+action = "move"
+reach = "new only"
+alert = true
+
+# "Writing or changing a draft ..."
+[rows.writing-a-draft]
+gated = false
+level = "done"
+start = "request"
+action = "write a draft"
+reach = "new only"
+alert = true
+
+# "Importing items into his mailbox ..."
+[rows.importing-items]
+gated = false
+level = "done"
+start = "request"
+action = "import"
+reach = "new only"
+alert = true
+
+# "Sending a message ..."
+[rows.sending-a-message]
+gated = true
+level = "asks"
+start = "request"
+action = "send"
+reach = "new only"
+alert = true
+
+# "Moving, copying or importing a message, draft or folder into Deleted Items or Junk Email ..."
+[rows.moving-to-deleted-items-or-junk]
+gated = true
+level = "asks"
+start = "request"
+action = "move"
+destination = "Deleted Items or Junk Email"
+reach = "new only"
+alert = true
+
+# "Deleting a message for good ..."
+[rows.deleting-a-message-for-good]
+gated = true
+level = "asks"
+start = "request"
+action = "delete for good"
+reach = "new only"
+alert = true
+
+# "Deleting a folder, a category, an attachment, a calendar, a contact or a contact folder ..."
+# Destination is where folders, calendars and contacts go; a category or attachment does not go there.
+[rows.deleting-a-folder-a-category-an-attachment-a-calendar-a-contact-or-a-contact-folder]
+gated = true
+level = "asks"
+start = "request"
+action = "delete"
+destination = "Deleted Items"
+reach = "new only"
+alert = true
+
+# "Creating or changing a meeting, or forwarding an event ..."
+# No destination: only a cancelled meeting goes to Deleted Items.
+[rows.creating-or-changing-a-meeting-or-forwarding-an-event]
+gated = true
+level = "asks"
+start = "request"
+action = "create, change, cancel or forward a meeting"
+reach = "new only"
+alert = true
+
+# "Answering an invitation ..."
+# No destination: the cell names none, though a decline removes the event.
+[rows.answering-an-invitation]
+gated = true
+level = "asks"
+start = "request"
+action = "answer an invitation"
+reach = "new only"
+alert = true
+
+# "Sharing his calendar or changing who has access to it ..."
+[rows.sharing-his-calendar-or-changing-who-has-access-to-it]
+gated = true
+level = "asks"
+start = "request"
+action = "change calendar access"
+reach = "new only"
+alert = true
+
+# "Setting his automatic replies or the forwarding of his mail ..."
+[rows.setting-automatic-replies-or-forwarding]
+gated = true
+level = "asks"
+start = "request"
+action = "set automatic replies or forwarding"
+reach = "new only"
+alert = true
+
+# "Creating a task in his To Do lists ..."
+[rows.creating-a-task]
+gated = false
+level = "done"
+start = "request"
+action = "create a task"
+reach = "new only"
+alert = true
+
+# "Creating or renaming a calendar or a contact folder ..."
+[rows.creating-or-renaming-a-calendar-or-a-contact-folder]
+gated = false
+level = "done"
+start = "request"
+action = "create or rename"
+reach = "new only"
+alert = true
+
+# "Changing a message that is not a draft ..."
+[rows.changing-a-message]
+gated = true
+level = "asks"
+start = "request"
+action = "change a message"
+reach = "new only"
+alert = true
+
+# "Changing how his mail is sorted as it arrives ..."
+[rows.changing-how-his-mail-is-sorted-as-it-arrives]
+gated = true
+level = "asks"
+start = "request"
+action = "change mail sorting"
+reach = "new only"
+alert = true
+
+# "Creating, moving or changing an event that sends no message ..."
+# "also as a setting's work needs": no field carries it.
+[rows.creating-moving-or-changing-an-event-that-sends-no-message]
+gated = false
+level = "done"
+start = "request"
+action = "create or change an event"
+reach = "new only"
+alert = true
+
+# "Deleting an event ..."
+[rows.deleting-an-event]
+gated = true
+level = "asks"
+start = "request"
+action = "delete"
+destination = "Deleted Items"
+reach = "new only"
+alert = true
+
+# "Putting a category on an event by a part he sets ..."
+# Start read from "reached when it changes". That a part he sets is done without asking is held by the part, not here.
+[rows.categorising-an-event-by-a-part]
+gated = false
+level = "not done"
+start = "unasked"
+happening = "an event changes"
+action = "categorise"
+reach = "new only"
+alert = true
+
+# "Moving marketing, cold pitches and automatic notifications out of his inbox as they arrive ..."
+# The destination is the folder the sorting design names (Data).
+[rows.moving-marketing-out-of-the-inbox]
+gated = false
+level = "done"
+start = "unasked"
+happening = "new mail arrives"
+action = "move"
+destination = "Marketing and notifications"
+reach = "new only"
+alert = true
+
+# "Marking new mail by whether it needs something from him: putting "Action" or "FYI" on each new
+# message as a category on his account ..." (unasked-work spec R-54)
+[rows.marking-new-mail-by-need]
+gated = false
+level = "done"
+start = "unasked"
+happening = "new mail arrives"
+action = "mark"
+reach = "new only"
+alert = true
+
+# "Preparing suggestions for new mail that needs his reply, before he asks ..." (suggestions spec
+# R-57). The destination is where the cell keeps the suggestions: with his prepared work.
+[rows.preparing-suggestions-unasked]
+gated = false
+level = "done"
+start = "unasked"
+happening = "a new message is marked as needing his reply"
+action = "prepare suggestions"
+destination = "prepared work"
+reach = "new only"
+alert = true
+
+# "Recording a person, or a detail on one, in the record of his account ..."
+[rows.recording-a-person]
+gated = false
+level = "done"
+start = "unasked"
+happening = "someone contacts him"
+action = "record"
+reach = "new only"
+alert = true
+
+# "Putting on a person a kind of tag he has asked for ..."
+# No happening: the cell names none.
+[rows.tagging-a-person]
+gated = false
+level = "done"
+start = "unasked"
+action = "tag"
+reach = "new only"
+alert = true
+
+# "Adding a contact to his Outlook contacts, or editing a contact's card ..."
+[rows.adding-a-contact-to-his-outlook-contacts-or-editing-a-contacts-card]
+gated = false
+level = "done"
+start = "request"
+action = "add or edit a contact"
+reach = "new only"
+alert = true
+
+# "Offering, from his mail, a contact to add or a contact's new details ..."
+# Start read from "from his mail": the offer is not asked for. That he is told once at setup has no field.
+[rows.offering-a-contact]
+gated = false
+level = "not done"
+start = "unasked"
+happening = "his mail shows a contact to add or new details"
+action = "offer a contact"
+reach = "new only"
+alert = true
+
+# "The synopsis (assistant FR-12)"
+# Q-130 is open: how often it is made, so no times yet.
+[rows.synopsis]
+gated = false
+level = "done"
+start = "schedule"
+times = []
+action = "make the synopsis"
+reach = "new only"
+alert = true
+
+# "The report of a setting's work for a day ..."
+# "Made unasked" read as done unasked.
+[rows.report-of-a-settings-work]
+gated = false
+level = "done"
+start = "unasked"
+happening = "a day on which the setting's work changed or sent an item, or left, did not finish or did not reach one"
+action = "make a report"
+destination = "dashboard"
+reach = "new only"
+alert = true
+
+[named-values]
+# The time an approval stays good (project spec R-126): 15 minutes
+approval-stays-good-seconds = 900
+# The time within which a prompt that changed is not approved by the word (approvals spec R-138)
+changed-prompt-wait-seconds = 5
+# The wait time of a check (assistant spec R-200)
+check-wait-seconds = 60
+# The set word (approvals spec R-146)
+set-word = "confirmed"
+# The refusing word (approvals spec R-146)
+refusing-word = "cancel"
+# The stop word (many-items spec R-98)
+stop-word = "stop"
+# The set word approves the warning before deleting for good (approvals spec R-142).
+# Off until he confirms it at setup or on the dashboard, when the dashboard's route changes it.
+set-word-approves-delete-warning = false
+# The heads-ups a prompt gives (project spec R-248): each on until he turns it off
+heads-up-deleting-a-meeting = true
+heads-up-cancelling-a-meeting = true
+# The count above which a request on many items is confirmed once (many-items spec R-93)
+confirm-once-above-count = 3
+# How many items a prompt shows before the whole list one tap away (many-items spec R-208; approvals spec R-157)
+prompt-items-shown = 5
+# The number of messages from one sender in sixty minutes (unasked-work spec R-198)
+sender-messages-per-hour = 20
+# The senders he has named for alerts (unasked-work spec R-218): none until he names them
+alert-senders = []
+# The alerts when one sender floods his mail (R-198), and when Anthropic holds his account or his
+# plan's usage limit is reached (R-202)
+alert-on-sender-flood = true
+alert-on-account-held-or-limit = true
+# Whether a setting alerts him when its work leaves an item or does not finish or reach one
+# (settings spec R-99; many-items spec R-216): on for each setting until he changes it
+setting-alerts = true
+# The time after which unanswered mail is followed up (unasked-work spec R-56): three days
+follow-up-after-seconds = 259200
+# The most follow-ups a message he sent is given (unasked-work spec R-56)
+most-follow-ups = 2
+# The numbers by which habits are learned, weighed and offered (preferences spec R-188, R-190,
+# R-83, R-192, R-82). The share "half" is held as a percent, the 14 days in seconds.
+habit-teaching-cases = 3
+habit-recent-cases = 5
+habit-drop-below-percent = 50
+habit-distinct-cases = 4
+habit-distinct-span-seconds = 1209600
+habit-offers-waiting = 2
+# The number of messages sent under a setting to one address in a day, and in one thread
+# (unasked-work spec R-204, R-205)
+sends-per-address-per-day = 3
+sends-per-thread = 3
+# Loading remote content in his items only on his tap (dashboard spec R-223)
+remote-content-only-on-tap = true
+# Light or dark, how the dashboard is shown (dashboard CH-12, R-228): dark
+light-or-dark = "dark"
+# How many background Claude Code sessions run at once, more waiting in the queue (settings spec
+# R-103; docs/design/sessions.md, "Pieces"): three
+background-sessions-at-once = 3
+# How often Graph's delta query looks for new mail and changed events (settings spec R-103;
+# docs/areas/assistant/areas/unasked-work/design/triggers.md, "Pieces"): two minutes
+delta-query-interval-seconds = 120
+# The most turns a background Claude Code session takes, its --max-turns (settings spec R-103;
+# docs/areas/assistant/areas/unasked-work/design/budget.md, "Data"; Q-52): fifty
+session-max-turns = 50

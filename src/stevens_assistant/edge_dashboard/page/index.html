@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assistant</title>
+<link rel="stylesheet" href="/xterm.css">
+<link rel="stylesheet" href="/page.css">
+<script type="module" src="/page.js"></script>
+</head>
+<body>
+<div id="status" role="status" hidden>
+<p id="status-line"></p>
+<button id="again" type="button" hidden>Start it again</button>
+</div>
+<nav id="views" aria-label="Views">
+<button id="show-assistant" type="button" aria-current="page">Assistant</button>
+<button id="show-history" type="button">History</button>
+<button id="show-contacts" type="button">Contacts</button>
+<button id="show-prepared" type="button">Prepared <span id="prepared-count" class="count"></span></button>
+<button id="show-lookups" type="button">Lookups</button>
+<button id="show-reports" type="button">Reports <span id="reports-count" class="count"></span></button>
+<button id="show-settings" type="button">Settings</button>
+</nav>
+<div id="screen">
+<main id="panel"></main>
+<section id="history" aria-label="History" hidden>
+<div id="history-past">
+<form id="range" aria-label="Range of dates">
+<label for="range-from">From</label>
+<input id="range-from" type="date">
+<label for="range-to">To</label>
+<input id="range-to" type="date" aria-describedby="range-refused">
+<button type="submit">Show</button>
+<button id="range-clear" type="button">Clear</button>
+<p id="range-refused" role="alert"></p>
+</form>
+<p id="history-told" role="status"></p>
+<button id="history-retry" type="button" hidden>Try again</button>
+<ul id="entries"></ul>
+<button id="older" type="button" hidden>Older</button>
+</div>
+<section id="item" aria-label="Item" hidden>
+<button id="item-close" type="button">Close</button>
+<h2 id="item-title"></h2>
+<p id="item-reason" role="status"></p>
+<div id="item-frame" class="frame"></div>
+</section>
+</section>
+<section id="contacts" aria-label="Contacts" hidden>
+<button id="read-again" type="button">Read again</button>
+<p id="contacts-told" role="status"></p>
+<ul id="contact-list"></ul>
+</section>
+<section id="prepared" aria-label="Prepared work" hidden>
+<div id="prepared-past" class="listing">
+<form id="prepared-filters" aria-label="Filters">
+<label for="prepared-kind">Kind</label>
+<select id="prepared-kind"></select>
+<label for="prepared-state">State</label>
+<select id="prepared-state"></select>
+</form>
+<p id="prepared-told" role="status"></p>
+<ul id="prepared-list"></ul>
+</div>
+<section id="prepared-item" class="item" aria-label="Item" hidden>
+<button id="prepared-item-close" type="button">Close</button>
+<h2 id="prepared-item-title"></h2>
+<p id="prepared-item-mark" class="note"></p>
+<p id="prepared-item-reason" role="status"></p>
+<div id="prepared-item-frame" class="frame"></div>
+</section>
+</section>
+<section id="lookups" aria-label="Lookups" hidden>
+<form id="lookup" aria-label="Lookup">
+<fieldset>
+<legend>Kinds of item (none for any)</legend>
+<label><input type="checkbox" name="kind" value="message"> Message</label>
+<label><input type="checkbox" name="kind" value="event"> Event</label>
+<label><input type="checkbox" name="kind" value="contact"> Contact</label>
+</fieldset>
+<label for="lookup-subject">Words the subject holds</label>
+<input id="lookup-subject" type="text">
+<label for="lookup-address">Address</label>
+<input id="lookup-address" type="text">
+<label for="lookup-from">From</label>
+<input id="lookup-from" type="date">
+<label for="lookup-to">To</label>
+<input id="lookup-to" type="date">
+<label for="lookup-by">Breakdown, for a count</label>
+<select id="lookup-by">
+<option value="">None</option>
+<option value="kind">By kind</option>
+</select>
+<label for="lookup-span">Span, for a count</label>
+<select id="lookup-span">
+<option value="">None</option>
+<option value="day">Day</option>
+<option value="week">Week</option>
+<option value="month">Month</option>
+<option value="quarter">Quarter</option>
+<option value="year">Year</option>
+</select>
+<div class="buttons">
+<button type="submit">Look up</button>
+<button id="lookup-count" type="button">Count</button>
+</div>
+</form>
+<p id="lookup-told" role="status"></p>
+<ol id="lookup-lines"></ol>
+</section>
+<section id="reports" aria-label="Reports" hidden>
+<div id="reports-past" class="listing">
+<p id="reports-told" role="status"></p>
+<button id="reports-retry" type="button" hidden></button>
+<ul id="report-list"></ul>
+</div>
+<section id="report" class="item" aria-label="Report" hidden>
+<button id="report-close" type="button">Close</button>
+<h2 id="report-title"></h2>
+<p id="report-reason" role="status"></p>
+<div id="report-frame" class="frame"></div>
+</section>
+</section>
+<section id="settings" aria-label="Settings" hidden>
+<p id="settings-told" role="status"></p>
+<button id="settings-retry" type="button" hidden></button>
+<div id="settings-list"></div>
+<div id="secret" role="form" aria-labelledby="secret-heading">
+<h2 id="secret-heading">A secret to store</h2>
+<label for="secret-name">Name</label>
+<input id="secret-name" type="text" autocomplete="off" spellcheck="false">
+<label for="secret-value">Value</label>
+<input id="secret-value" type="text" autocomplete="off" spellcheck="false" autocapitalize="off">
+<button id="secret-save" type="button">Save</button>
+<p id="secret-told" role="status"></p>
+</div>
+</section>
+<aside id="prompts" aria-label="Prompts">
+<section id="signins" aria-label="Sign-ins that need you" hidden>
+<ul id="signin-lines"></ul>
+</section>
+<p id="outcome" role="status" hidden></p>
+<section id="in-full"></section>
+<ul id="listed"></ul>
+</aside>
+</div>
+<section id="listening" aria-label="Listen">
+<button id="listen" type="button">Listen</button>
+<button id="send" type="button">Send</button>
+<p id="told" role="status"></p>
+</section>
+</body>
+</html>

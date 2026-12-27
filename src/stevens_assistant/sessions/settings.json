@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableBypassPermissionsMode": "disable",
+    "allow": ["mcp__assistant"],
+    "deny": [
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "NotebookEdit",
+      "Agent(web-fetch)"
+    ]
+  },
+  "disableAutoMode": "disable",
+  "enableArtifact": false,
+  "disableClaudeAiConnectors": true,
+  "crossSessionInbound": "refuse",
+  "autoMemoryEnabled": false
+}

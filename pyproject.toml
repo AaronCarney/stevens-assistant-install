@@ -1,0 +1,55 @@
+[project]
+name = "stevens-assistant"
+version = "0.1.0"
+description = "Stevens's Microsoft 365 assistant: the core, its relay and its launcher"
+requires-python = "==3.13.*"
+dependencies = [
+    "agent-framework-core==1.29.0",
+    "anyio==4.16.0",
+    "apsw-sqlite3mc==3.54.1.1",
+    "justhtml==3.21.0",
+    "mcp>=2.4.0",
+    "mcp-types>=2.4.0",
+    "msal==1.40.0 ; sys_platform != 'win32'",
+    "msal[broker]==1.40.0 ; sys_platform == 'win32'",
+    "psutil==7.2.2",
+    "pydantic==2.14.4",
+    "pydantic-core",
+    "pywin32==312 ; sys_platform == 'win32'",
+    "pywinpty==3.1.2 ; sys_platform == 'win32'",
+    "starlette==1.11.2",
+    "tzdata==2026.6",
+    "uvicorn==0.58.0",
+    "websockets==16.0",
+    "winrt-windows-data-xml-dom==4!10.0.28000.3231 ; sys_platform == 'win32'",
+    "winrt-windows-ui-notifications==4!10.0.28000.3231 ; sys_platform == 'win32'",
+]
+
+[dependency-groups]
+# What setup installs on his laptop beside the product (`uv sync --no-dev --group programs`).
+programs = [
+    "mgraphctl==0.6.0",
+]
+dev = [
+    {include-group = "programs"},
+    "pytest>=8.4",
+    "import-linter",
+    "pyright",
+    "pytest-xdist>=3.9.0",
+    "pytest-timeout>=2.4.0",
+    "grimp>=3.21",
+    "coverage>=7.18.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["stevens_assistant", "stevens_setup"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Run tests in parallel on up to 12 workers, with pytest's cache off.
+addopts = "-p no:cacheprovider -n logical --maxprocesses 12 --dist worksteal"
+timeout = 10
